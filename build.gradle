@@ -359,6 +359,11 @@ if (propertyBool('enable_shadow')) {
         destinationDirectory = layout.buildDirectory.dir('libs')
         //noinspection GroovyAssignabilityCheck,GroovyAccessibility
         configurations = [project.configurations.shaded]
+        // Supergiant-Forge owns the shared relocated fastutil 8.5.x ABI (`ae2.shadow.fastutil`).
+        // Relocate our fastutil references so KeyCounter / Object2LongMap.Entry interop matches
+        // Supergiant-Forge at runtime without bundling a duplicate fastutil copy.
+        relocate 'it.unimi.dsi.fastutil', 'ae2.shadow.fastutil'
+        mergeServiceFiles()
         // ShadowJar has its own `configurations` (the shaded ones), so the project's have to be qualified
         if (project.configurations.contain.size() > 0) {
             into('/') {

@@ -12,7 +12,7 @@
 > ### Key Fork Changes vs Upstream `v1.0.2`
 > 1. **Java 21 Bytecode (`major 65.0`)**: Replaced the two Java 22 unnamed `_` lambda parameters (`GuiAssemblerMatrix`, `ModGuiHandler`) and compiled with `--release 21`.
 > 2. **Forge FML Discovery**: Changed `META-INF/MANIFEST.MF` `ModType` from `CRL` (Cleanroom-only) to `FML`.
-> 3. **Forge `fastutil-7.1.0` Compatibility**: Replaced `Long2ObjectMap.computeIfAbsent(long, Long2ObjectFunction)` in `GuiAssemblerMatrix.receiveUpdate` with `get`/`put` to avoid `NoSuchMethodError` on Forge 1.12.2.
+> 3. **Shared `ae2.shadow.fastutil` Relocation**: Relocated all `it.unimi.dsi.fastutil.*` bytecode references to `ae2.shadow.fastutil.*` (matching `Applied-Energistics-2-Supergiant-Forge` and `AppliedCompatibility`, without bundling duplicate fastutil classes) so `KeyCounter` / `Object2LongMap.Entry` interop in `TileAssemblerMatrixCrafter`, `TileAdvCraftingBlock`, and `ImportExportCardHandler` never throws `ClassCastException` and uses Supergiant's fastutil 8.5.x ABI.
 > 4. **LWJGL3/SDL Compatibility**: Made Windows desktop notification handle lookup in `WindowsShellNotifier` reflective so environments without GLFW/Cleanroom `lwjglx` degrade gracefully without errors.
 > 5. **Wireless Universal Terminal Import/Export Card Support**: Registered `import_card` and `export_card` via `WirelessTerminalUpgradeHelper.addUpgradeToAllTerminals(..., 1)` and generalized `ImportExportGuiHooks` to all `AEBaseGui` wireless terminal hosts so `WirelessUniversalTerminalItem` (and all its tabs) supports Import/Export Cards.
 
