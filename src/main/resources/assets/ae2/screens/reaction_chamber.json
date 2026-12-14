@@ -1,0 +1,80 @@
+{
+  "$schema": "schema.json",
+  "includes": [
+    "common/common.json",
+    "common/player_inventory.json",
+    "common/toolbox.json"
+  ],
+  "background": {
+    "texture": "ae2additions:textures/guis/reaction_chamber.png",
+    "srcRect": [
+      0,
+      0,
+      176,
+      184
+    ]
+  },
+  "slots": {
+    "PLAYER_INVENTORY": {
+      "left": 8,
+      "bottom": 88,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "PLAYER_HOTBAR": {
+      "left": 8,
+      "bottom": 30,
+      "grid": "HORIZONTAL"
+    },
+    "MACHINE_INPUT": {
+      "left": 42,
+      "top": 24,
+      "grid": "BREAK_AFTER_3COLS"
+    },
+    "MACHINE_OUTPUT": {
+      "left": 118,
+      "top": 43
+    }
+  },
+  "widgets": {
+    "upgrades": {
+      "left": 176,
+      "top": 0,
+      "height": 90
+    },
+    "progressBar": {
+      "left": 140,
+      "top": 42
+    }
+  },
+  "images": {
+    "progressBar": {
+      "texture": "ae2additions:textures/guis/reaction_chamber.png",
+      "srcRect": [
+        176,
+        0,
+        6,
+        18
+      ]
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "gui.ae2additions.reaction_chamber"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "player_inventory_title": {
+      "text": {
+        "translate": "container.inventory"
+      },
+      "position": {
+        "left": 8,
+        "top": 85
+      }
+    }
+  }
+}
