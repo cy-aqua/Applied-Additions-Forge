@@ -41,11 +41,11 @@ public class ModGuiHandler implements IGuiHandler {
     private static boolean clientRegistrationsInitialized;
 
     static {
-        registerGui(WIRELESS_CONNECTOR, TileWirelessConnector.class, (player, _, _, connector) -> new ContainerWirelessConnector(player.inventory, connector));
-        registerGui(WIRELESS_HUB, TileWirelessHub.class, (player, _, _, hub) -> new ContainerWirelessHub(player.inventory, hub));
-        registerGui(QUANTUM_COMPUTER, TileAdvCraftingBlock.class, (player, _, _, quantum) -> new ContainerQuantumComputer(player.inventory, quantum));
-        registerGui(ASSEMBLER_MATRIX, TileAssemblerMatrixBase.class, (player, _, _, matrix) -> createAssemblerMatrixContainer(player, matrix));
-        registerGui(REACTION_CHAMBER, TileReactionChamber.class, (player, _, _, chamber) -> createReactionChamberContainer(player, chamber));
+        registerGui(WIRELESS_CONNECTOR, TileWirelessConnector.class, (player, world, pos, connector) -> new ContainerWirelessConnector(player.inventory, connector));
+        registerGui(WIRELESS_HUB, TileWirelessHub.class, (player, world, pos, hub) -> new ContainerWirelessHub(player.inventory, hub));
+        registerGui(QUANTUM_COMPUTER, TileAdvCraftingBlock.class, (player, world, pos, quantum) -> new ContainerQuantumComputer(player.inventory, quantum));
+        registerGui(ASSEMBLER_MATRIX, TileAssemblerMatrixBase.class, (player, world, pos, matrix) -> createAssemblerMatrixContainer(player, matrix));
+        registerGui(REACTION_CHAMBER, TileReactionChamber.class, (player, world, pos, chamber) -> createReactionChamberContainer(player, chamber));
     }
 
     public static <T extends TileEntity> void registerGui(int id, Class<T> tileClass, ServerGuiFactory<T> serverFactory) {
@@ -74,11 +74,11 @@ public class ModGuiHandler implements IGuiHandler {
             return;
         }
         clientRegistrationsInitialized = true;
-        registerClientGui(WIRELESS_CONNECTOR, TileWirelessConnector.class, (player, _, _, connector) -> new GuiWirelessConnector(new ContainerWirelessConnector(player.inventory, connector), player.inventory, GuiStyleManager.loadStyleDoc("/screens/wireless_connector.json")));
-        registerClientGui(WIRELESS_HUB, TileWirelessHub.class, (player, _, _, hub) -> new GuiWirelessHub(new ContainerWirelessHub(player.inventory, hub), player.inventory, GuiStyleManager.loadStyleDoc("/screens/wireless_hub.json")));
-        registerClientGui(QUANTUM_COMPUTER, TileAdvCraftingBlock.class, (player, _, _, quantum) -> new GuiQuantumComputer(new ContainerQuantumComputer(player.inventory, quantum), player.inventory, quantum.getDisplayName(), GuiStyleManager.loadStyleDoc("/screens/quantum_computer.json")));
-        registerClientGui(ASSEMBLER_MATRIX, TileAssemblerMatrixBase.class, (player, _, _, matrix) -> new GuiAssemblerMatrix<>(new ContainerAssemblerMatrix(player.inventory, matrix), player.inventory, GuiStyleManager.loadStyleDoc("/screens/assembler_matrix.json")));
-        registerClientGui(REACTION_CHAMBER, TileReactionChamber.class, (player, _, _, chamber) -> new GuiReactionChamber(createReactionChamberContainer(player, chamber), player.inventory, GuiStyleManager.loadStyleDoc("/screens/reaction_chamber.json")));
+        registerClientGui(WIRELESS_CONNECTOR, TileWirelessConnector.class, (player, world, pos, connector) -> new GuiWirelessConnector(new ContainerWirelessConnector(player.inventory, connector), player.inventory, GuiStyleManager.loadStyleDoc("/screens/wireless_connector.json")));
+        registerClientGui(WIRELESS_HUB, TileWirelessHub.class, (player, world, pos, hub) -> new GuiWirelessHub(new ContainerWirelessHub(player.inventory, hub), player.inventory, GuiStyleManager.loadStyleDoc("/screens/wireless_hub.json")));
+        registerClientGui(QUANTUM_COMPUTER, TileAdvCraftingBlock.class, (player, world, pos, quantum) -> new GuiQuantumComputer(new ContainerQuantumComputer(player.inventory, quantum), player.inventory, quantum.getDisplayName(), GuiStyleManager.loadStyleDoc("/screens/quantum_computer.json")));
+        registerClientGui(ASSEMBLER_MATRIX, TileAssemblerMatrixBase.class, (player, world, pos, matrix) -> new GuiAssemblerMatrix<>(new ContainerAssemblerMatrix(player.inventory, matrix), player.inventory, GuiStyleManager.loadStyleDoc("/screens/assembler_matrix.json")));
+        registerClientGui(REACTION_CHAMBER, TileReactionChamber.class, (player, world, pos, chamber) -> new GuiReactionChamber(createReactionChamberContainer(player, chamber), player.inventory, GuiStyleManager.loadStyleDoc("/screens/reaction_chamber.json")));
     }
 
     private static ContainerAssemblerMatrix createAssemblerMatrixContainer(EntityPlayer player, TileAssemblerMatrixBase matrix) {

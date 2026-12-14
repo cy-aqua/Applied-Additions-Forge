@@ -66,7 +66,7 @@ public class GuiAssemblerMatrix<T extends AEBaseContainer & AssemblerMatrixMenu>
         super(container, playerInventory, style);
         this.scrollbar = this.widgets.addScrollBar("scrollbar", Scrollbar.BIG);
         this.searchField = this.widgets.addTextField("search");
-        this.searchField.setResponder(_ -> this.refreshList());
+        this.searchField.setResponder(ignored -> this.refreshList());
         this.searchField.setPlaceholder(GuiText.SearchPlaceholder.text());
         this.searchField.setTooltipMessage(Collections.singletonList(new TextComponentTranslation("gui.ae2additions.assembler_matrix.tooltip")));
 
@@ -187,7 +187,11 @@ public class GuiAssemblerMatrix<T extends AEBaseContainer & AssemblerMatrixMenu>
             return;
         }
 
-        PatternInfo info = this.infos.computeIfAbsent(patternId, PatternInfo::new);
+        PatternInfo info = this.infos.get(patternId);
+        if (info == null) {
+            info = new PatternInfo(patternId);
+            this.infos.put(patternId, info);
+        }
         for (Int2ObjectMap.Entry<ItemStack> entry : updateMap.int2ObjectEntrySet()) {
             info.getRowBySlot(entry.getIntKey()).setItemByInvSlot(entry.getIntKey(), entry.getValue());
         }

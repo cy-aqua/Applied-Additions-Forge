@@ -1,6 +1,7 @@
 package com.formlesslab.ae2additions.init;
 
 import ae2.api.client.StorageCellModels;
+import ae2.api.implementations.items.WirelessTerminalUpgradeHelper;
 import ae2.api.stacks.AEFluidKey;
 import ae2.api.stacks.AEItemKey;
 import ae2.api.stacks.AEKey;
@@ -218,10 +219,8 @@ public final class ModContent {
         Upgrades.add(AEItems.ENERGY_CARD.item(), Item.getItemFromBlock(ModContent.WIRELESS_HUB), 4);
         Upgrades.add(AEItems.SPEED_CARD.item(), Item.getItemFromBlock(ModContent.REACTION_CHAMBER), 4);
         Upgrades.add(AEItems.PARALLEL_CARD.item(), Item.getItemFromBlock(ModContent.REACTION_CHAMBER), 3);
-        Upgrades.add(IMPORT_CARD, AEItems.WIRELESS_TERMINAL.item(), 1);
-        Upgrades.add(EXPORT_CARD, AEItems.WIRELESS_TERMINAL.item(), 1);
-        Upgrades.add(IMPORT_CARD, AEItems.WIRELESS_CRAFTING_TERMINAL.item(), 1);
-        Upgrades.add(EXPORT_CARD, AEItems.WIRELESS_CRAFTING_TERMINAL.item(), 1);
+        WirelessTerminalUpgradeHelper.addUpgradeToAllTerminals(IMPORT_CARD, 1);
+        WirelessTerminalUpgradeHelper.addUpgradeToAllTerminals(EXPORT_CARD, 1);
         Upgrades.add(AEItems.CAPACITY_CARD.item(), IMPORT_CARD, 3);
         Upgrades.add(AEItems.CAPACITY_CARD.item(), EXPORT_CARD, 3);
         Upgrades.add(AEItems.FUZZY_CARD.item(), IMPORT_CARD, 1);

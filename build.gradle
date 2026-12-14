@@ -73,7 +73,7 @@ base {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+        languageVersion = JavaLanguageVersion.of(21)
     }
     if (propertyBool('generate_sources_jar')) {
         withSourcesJar()
@@ -114,7 +114,7 @@ mcpForge {
     }
 
     enable {
-        cleanroomVersion = '0.6.13-alpha'
+        forgeVersion = '1.12.2-14.23.5.2860'
         mcpMappings = 'de.oceanlabs.mcp:mcp_stable:39-1.12@zip'
         obfuscateJar = !propertyBool('enable_shadow')
     }
@@ -304,7 +304,7 @@ tasks.withType(Javadoc).configureEach {
 
 compileJava {
     dependsOn(generateTagsSource)
-    sourceCompatibility = targetCompatibility = JavaVersion.VERSION_25
+    options.release = 21
 }
 
 tasks.named('sourcesJar').configure {
@@ -313,7 +313,7 @@ tasks.named('sourcesJar').configure {
 
 def modManifestAttributes = {
     def attribute_map = [:]
-    attribute_map['ModType'] = "CRL"
+    attribute_map['ModType'] = "FML"
     if (configurations.contain.size() > 0) {
         attribute_map['ContainedDeps'] = configurations.contain.collect { it.name }.join(' ')
         attribute_map['NonModDeps'] = true
@@ -425,13 +425,13 @@ plugins.withId('com.diffplug.spotless') {
 }
 
 compileTestJava {
-    sourceCompatibility = targetCompatibility = JavaVersion.VERSION_25
+    options.release = 21
 }
 
 test {
     useJUnitPlatform()
     javaLauncher.set(javaToolchains.launcherFor {
-        languageVersion = JavaLanguageVersion.of(25)
+        languageVersion = JavaLanguageVersion.of(21)
     })
     if (propertyBool('show_testing_output')) {
         testLogging {

@@ -28,7 +28,7 @@ import java.lang.ref.WeakReference;
 
 public final class ImportExportGuiHooks {
     private static final int NO_TERMINAL = Integer.MIN_VALUE;
-    private static final Map<GuiMEStorage<?>, ImportExportCardButton[]> BUTTONS = new WeakHashMap<>();
+    private static final Map<AEBaseGui<?>, ImportExportCardButton[]> BUTTONS = new WeakHashMap<>();
     private static Method ADD_TO_LEFT_TOOLBAR;
 
     static {
@@ -42,9 +42,17 @@ public final class ImportExportGuiHooks {
     private ImportExportGuiHooks() {
     }
 
+    private static boolean isSupportedScreen(AEBaseGui<?> screen) {
+        if (screen instanceof GuiMEStorage<?>) {
+            return true;
+        }
+        ItemGuiHost<?> itemHost = screen.getContainer().getItemGuiHost();
+        return itemHost != null && WirelessTerminalAccess.isWirelessTerminal(itemHost.getItemStack());
+    }
+
     @SubscribeEvent
     public static void onInit(GuiScreenEvent.InitGuiEvent.Pre event) {
-        if (!(event.getGui() instanceof GuiMEStorage<?> screen)) {
+        if (!(event.getGui() instanceof AEBaseGui<?> screen) || !isSupportedScreen(screen)) {
             return;
         }
         Minecraft mc = Minecraft.getMinecraft();
@@ -56,7 +64,7 @@ public final class ImportExportGuiHooks {
             return;
         }
 
-        WeakReference<GuiMEStorage<?>> screenReference = new WeakReference<>(screen);
+        WeakReference<AEBaseGui<?>> screenReference = new WeakReference<>(screen);
         ImportExportCardButton importButton = new ImportExportCardButton(false,
                 () -> openCard(screenReference.get(), false));
         importButton.setMessage(new TextComponentTranslation("item.ae2additions.import_card.name"));
@@ -72,7 +80,7 @@ public final class ImportExportGuiHooks {
 
     @SubscribeEvent
     public static void onDraw(GuiScreenEvent.DrawScreenEvent.Pre event) {
-        if (!(event.getGui() instanceof GuiMEStorage<?> screen)) {
+        if (!(event.getGui() instanceof AEBaseGui<?> screen) || !isSupportedScreen(screen)) {
             return;
         }
         Minecraft mc = Minecraft.getMinecraft();
@@ -90,7 +98,7 @@ public final class ImportExportGuiHooks {
         }
     }
 
-    private static void addToolbarButton(GuiMEStorage<?> screen, GuiScreenEvent.InitGuiEvent.Pre event, ImportExportCardButton button) {
+    private static void addToolbarButton(AEBaseGui<?> screen, GuiScreenEvent.InitGuiEvent.Pre event, ImportExportCardButton button) {
         boolean addedToToolbar = false;
         if (ADD_TO_LEFT_TOOLBAR != null) {
             try {
@@ -104,7 +112,7 @@ public final class ImportExportGuiHooks {
         }
     }
 
-    private static void updateVisibility(GuiMEStorage<?> screen, InventoryPlayer inventory) {
+    private static void updateVisibility(AEBaseGui<?> screen, InventoryPlayer inventory) {
         ImportExportCardButton[] buttons = BUTTONS.get(screen);
         if (buttons == null) {
             return;
@@ -114,7 +122,7 @@ public final class ImportExportGuiHooks {
         buttons[1].setVisibility(slots[3] >= 0 && slots[2] != NO_TERMINAL);
     }
 
-    private static void openCard(GuiMEStorage<?> screen, boolean export) {
+    private static void openCard(AEBaseGui<?> screen, boolean export) {
         if (screen == null) {
             return;
         }
@@ -130,9 +138,12 @@ public final class ImportExportGuiHooks {
         }
     }
 
-    private static int[] findCardSlots(GuiMEStorage<?> screen, InventoryPlayer inventory) {
+    private static int[] findCardSlots(AEBaseGui<?> screen, InventoryPlayer inventory) {
         int[] result = {NO_TERMINAL, -1, NO_TERMINAL, -1};
-        Object host = screen.getContainer().getHost();
+        Object host = screen.getContainer().getItemGuiHost();
+        if (host == null && screen instanceof GuiMEStorage<?> storageScreen) {
+            host = storageScreen.getContainer().getHost();
+        }
         if (host instanceof ItemGuiHost<?> itemHost) {
             int terminalSlot = encodeTerminalSlot(itemHost.getLocator());
             if (host instanceof IUpgradeableObject upgradeable && terminalSlot != NO_TERMINAL) {

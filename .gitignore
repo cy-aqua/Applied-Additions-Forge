@@ -27,11 +27,16 @@ run
 # project specific
 sources
 plan
+logs/
+saves/
+sandbox*/
+local-maven/
+.vscode/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
 
 # Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
 !gradle-wrapper.jar
-
-# Avoid ignoring Gradle wrapper properties
 !gradle-wrapper.properties
 
 # BitFun snapshot data - auto managed

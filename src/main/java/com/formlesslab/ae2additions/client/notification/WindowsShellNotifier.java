@@ -10,7 +10,6 @@ import com.sun.jna.ptr.IntByReference;
 import com.sun.jna.ptr.PointerByReference;
 import com.sun.jna.win32.StdCallLibrary;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFWNativeWin32;
 import org.lwjgl.opengl.Display;
 
 import javax.imageio.ImageIO;
@@ -99,8 +98,18 @@ final class WindowsShellNotifier {
         }
     }
 
+    private static long resolveNativeWindowHandle() {
+        try {
+            long glfwWindow = (Long) Display.class.getMethod("getWindow").invoke(null);
+            Class<?> nativeWin32 = Class.forName("org.lwjgl.glfw.GLFWNativeWin32");
+            return (Long) nativeWin32.getMethod("glfwGetWin32Window", long.class).invoke(null, glfwWindow);
+        } catch (Throwable ignored) {
+            return 0L;
+        }
+    }
+
     private static boolean initialize(BufferedImage image) {
-        long nativeWindow = GLFWNativeWin32.glfwGetWin32Window(Display.getWindow());
+        long nativeWindow = resolveNativeWindowHandle();
         if (nativeWindow == 0) {
             return false;
         }
